@@ -1,0 +1,55 @@
+﻿<Window x:Class="IPZ2.TeacherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель Викладача - Конструктор тесту" Height="640" Width="560" WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="18">
+            <TextBlock Text="Конструктор тесту" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Оберіть курс:" FontWeight="Bold"/>
+            <ComboBox x:Name="cmbCourse" SelectionChanged="CmbCourse_SelectionChanged" Margin="0,4,0,10">
+                <ComboBoxItem Content="Програмування C#" IsSelected="True"/>
+                <ComboBoxItem Content="Бази даних"/>
+                <ComboBoxItem Content="Комп'ютерні мережі"/>
+            </ComboBox>
+
+            <TextBlock Text="Тип питання:" FontWeight="Bold"/>
+            <ComboBox x:Name="cmbQuestionType" SelectionChanged="CmbQuestionType_SelectionChanged" Margin="0,4,0,10">
+                <ComboBoxItem Content="Одна правильна відповідь (RadioButton)" IsSelected="True"/>
+                <ComboBoxItem Content="Кілька правильних відповідей (CheckBox)"/>
+                <ComboBoxItem Content="Текстова відповідь (TextBox)"/>
+            </ComboBox>
+
+            <TextBlock Text="Текст питання:" FontWeight="Bold"/>
+            <TextBox x:Name="txtQuestion" Margin="0,4,0,10"/>
+
+            <StackPanel x:Name="panelOptions">
+                <TextBlock Text="Варіант 1:" FontWeight="Bold"/>
+                <TextBox x:Name="txtOpt1" Margin="0,2,0,6"/>
+                <TextBlock Text="Варіант 2:" FontWeight="Bold"/>
+                <TextBox x:Name="txtOpt2" Margin="0,2,0,6"/>
+                <TextBlock Text="Варіант 3:" FontWeight="Bold"/>
+                <TextBox x:Name="txtOpt3" Margin="0,2,0,10"/>
+            </StackPanel>
+
+            <TextBlock x:Name="lblCorrectHint" Text="Номер правильної відповіді (наприклад, 1):" FontWeight="Bold"/>
+            <TextBox x:Name="txtCorrectAnswer" Margin="0,4,0,12"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,14">
+                <Button Content="Додати питання" x:Name="btnAddQuestion" Click="BtnAddQuestion_Click" Margin="0,0,10,0"/>
+                <Button Content="Зберегти і вийти" Click="BtnFinish_Click"/>
+            </StackPanel>
+
+            <TextBlock Text="Створені питання та правильні відповіді:" FontWeight="Bold" Margin="0,0,0,6"/>
+            <ListView x:Name="lvQuestions" ItemsSource="{Binding CreatedQuestions}" Height="150">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Питання" DisplayMemberBinding="{Binding Text}" Width="240"/>
+                        <GridViewColumn Header="Тип" DisplayMemberBinding="{Binding Type}" Width="110"/>
+                        <GridViewColumn Header="Правильна відповідь" DisplayMemberBinding="{Binding CorrectAnswer}" Width="150"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Студент" as student
+actor "Викладач" as teacher
+actor "Адміністратор" as admin
+
+package "Клієнтська частина" {
+    usecase "Зареєструватися" as UC_Reg
+    usecase "Увійти в систему" as UC_Login
+    usecase "Вийти з системи" as UC_Logout
+
+    package "Модуль Студента" {
+        usecase "Переглянути матеріали" as UC_Mat
+        usecase "Пройти тестування" as UC_Test
+        usecase "Переглянути оцінки" as UC_Grades
+    }
+
+    package "Модуль Викладача" {
+        usecase "Створити тест" as UC_CreateTest
+        usecase "Додати матеріали" as UC_AddMat
+    }
+
+    package "Модуль Адміністратора" {
+        usecase "Керувати користувачами" as UC_Manage
+    }
+}
+
+student --> UC_Reg
+student --> UC_Login
+student --> UC_Logout
+student --> UC_Mat
+student --> UC_Test
+student --> UC_Grades
+
+teacher --> UC_Reg
+teacher --> UC_Login
+teacher --> UC_Logout
+teacher --> UC_CreateTest
+teacher --> UC_AddMat
+
+admin --> UC_Login
+admin --> UC_Logout
+admin --> UC_Manage
+@enduml

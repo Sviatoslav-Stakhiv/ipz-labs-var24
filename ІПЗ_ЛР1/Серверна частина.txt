@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Клієнтська частина" as client
+
+package "Серверна частина" {
+    package "Загальне" {
+        usecase "Запит на реєстрацію" as UC1
+        usecase "Запит на вхід" as UC2
+        usecase "Запит на вихід" as UC3
+    }
+    
+    package "Сервер - Студент" {
+        usecase "Запит на отримання курсу" as UC4
+        usecase "Запит на збереження результатів" as UC5
+    }
+    
+    package "Сервер - Викладач/Адмін" {
+        usecase "Запит на збереження тестів" as UC6
+        usecase "Запит на управління користувачами" as UC7
+    }
+}
+
+client --> UC1
+client --> UC2
+client --> UC3
+client --> UC4
+client --> UC5
+client --> UC6
+client --> UC7
+@enduml

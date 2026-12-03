@@ -1,0 +1,79 @@
+﻿<Window x:Class="IPZ2.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель Адміністратора - Керування користувачами" Height="590" Width="700" WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок та статистика -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Адміністрування користувачів" FontSize="18" FontWeight="Bold" DockPanel.Dock="Left"/>
+            <TextBlock x:Name="txtStats" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <!-- Додавання нового користувача -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,8">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBox x:Name="txtFullName" Width="160" Margin="0,0,8,4" ToolTip="ПІБ користувача"/>
+                <TextBox x:Name="txtEmail" Width="180" Margin="0,0,8,4" ToolTip="Email"/>
+                <ComboBox x:Name="cmbRole" Width="125" SelectedIndex="0" Margin="0,0,8,4">
+                    <ComboBoxItem Content="Студент"/>
+                    <ComboBoxItem Content="Викладач"/>
+                    <ComboBoxItem Content="Адміністратор"/>
+                </ComboBox>
+                <Button Content="Додати" Click="BtnAdd_Click" Width="95" Margin="0,0,0,4"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Пошук та фільтр за роллю -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Пошук:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="txtSearch" Width="210" TextChanged="FilterChanged" Margin="0,0,14,0"/>
+
+            <TextBlock Text="Роль:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="cmbFilterRole" Width="140" SelectedIndex="0" SelectionChanged="FilterChanged">
+                <ComboBoxItem Content="Усі ролі"/>
+                <ComboBoxItem Content="Студент"/>
+                <ComboBoxItem Content="Викладач"/>
+                <ComboBoxItem Content="Адміністратор"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Таблиця користувачів -->
+        <ListView x:Name="lvUsers" Grid.Row="3" ItemsSource="{Binding FilteredUsers}" Margin="0,0,0,10">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ПІБ" DisplayMemberBinding="{Binding FullName}" Width="175"/>
+                    <GridViewColumn Header="Email" DisplayMemberBinding="{Binding Email}" Width="195"/>
+                    <GridViewColumn Header="Роль" DisplayMemberBinding="{Binding Role}" Width="110"/>
+                    <GridViewColumn Header="Статус" DisplayMemberBinding="{Binding Status}" Width="115"/>
+                    <GridViewColumn Header="Пароль (тимч.)" DisplayMemberBinding="{Binding TempPassword}" Width="80"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Дії з обраним користувачем та експорт -->
+        <WrapPanel Grid.Row="4" HorizontalAlignment="Right" Margin="0,0,0,10">
+            <Button Content="Змінити статус" Click="BtnToggleStatus_Click" Width="130" Margin="0,0,8,4"/>
+            <Button Content="Скинути пароль" Click="BtnResetPassword_Click" Width="135" Margin="0,0,8,4"/>
+            <Button Content="Експорт у CSV" Click="BtnExportCsv_Click" Width="125" Margin="0,0,8,4"/>
+            <Button Content="Видалити" Click="BtnDelete_Click" Width="100" Margin="0,0,8,4"/>
+            <Button Content="На вхід" Click="BtnLogout_Click" Width="90" Margin="0,0,0,4"/>
+        </WrapPanel>
+
+        <!-- Журнал дій адміністратора -->
+        <Border Grid.Row="5" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="4" Padding="8">
+            <StackPanel>
+                <TextBlock Text="Журнал дій адміністратора:" FontWeight="Bold" Margin="0,0,0,4"/>
+                <TextBlock x:Name="txtLog" Text="Система запущена. Очікування дій..." TextWrapping="Wrap" FontSize="12"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
